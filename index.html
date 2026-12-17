@@ -38,10 +38,10 @@ button{font:inherit;cursor:pointer;min-height:40px}
 /* nav */
 nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:18px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:-.03em;text-decoration:none}
+.logo{display:inline-flex;align-items:center;gap:12px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:-.03em;text-decoration:none}
 .logo span{color:var(--accent)}
 .logo small{display:block;font-family:Inter,sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.logo-mark{position:relative;width:48px;height:48px;flex:0 0 auto;overflow:hidden;border-radius:13px;background:#f6e8d2;box-shadow:0 8px 20px rgba(146,90,40,.25)}.logo-mark img{position:absolute;left:50%;top:50%;width:205%;height:205%;max-width:none;object-fit:cover;transform:translate(-50%,-37%);display:block}.logo-text{display:block;color:var(--ink)}.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .nav-links a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:999px;color:var(--muted)}
 .nav-links a:hover{color:var(--ink);background:var(--bg2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 22px;border:1px solid var(--ink);min-height:48px;transition:transform .18s ease,box-shadow .18s ease}
@@ -192,7 +192,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 <body>
 <nav aria-label="Main">
   <div class="wrap nav-in">
-    <a class="logo" href="#top">Velora<span>.</span><small>Web Studio</small></a>
+    <a class="logo" href="#top" aria-label="Velora Web Studio home"><span class="logo-mark"><img src="media-generation-same-like-this-but-something-m-0-a19e54d0-fc07-4df7-8835-2ff6232388ac.webp" alt="Velora caramel brown logo" width="48" height="48"></span><span class="logo-text">Velora<span>.</span><small>Web Studio</small></span></a>
     <div class="nav-links">
       <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a>
     </div>
