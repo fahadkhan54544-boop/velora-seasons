@@ -273,10 +273,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
   </div>
   <div class="work" id="workGrid">
     <article class="project reveal" data-cat="business">
-      <div class="thumb t-bean"><span class="tag">Concept preview</span><div class="big">BEAN</div><div class="sub">Brews · Bites · Bar — </div></div>
+      <div class="thumb t-bean"><span class="tag">Demo · concept preview</span><div class="big">BEAN</div><div class="sub">Brews · Bites · Bar — </div></div>
       <div class="project-body"><h3>BEAN coffee website</h3><p>A cozy, aesthetic 3D site for a coffee shop: menu, club perks, and a pickup cart. Built as a concept preview to pitch the café.</p>
       <div class="chips"><span class="chip">3D design</span><span class="chip">Menu</span><span class="chip">Pickup cart</span></div>
-      <div class="project-foot"><a class="view" href="https://BEAN demo preview" target="_blank" rel="noopener">Open live preview ↗</a></div></div>
+      <div class="project-foot"><a class="view" href="#contact">Ask about a site like this ↗</a></div></div>
     </article>
     <article class="project reveal" data-cat="systems business">
       <div class="thumb t-fade"><span class="tag">Live demo</span><div class="big">Fade &amp; Co.</div><div class="sub">Barber salon · live queue — “your turn is 12, now on 5”</div></div>
@@ -285,13 +285,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
       <div class="project-foot"><a class="view" href="https://fade-co-barber-gamma.vercel.app" target="_blank" rel="noopener">Open live demo ↗</a></div></div>
     </article>
     <article class="project reveal" data-cat="ecommerce">
-      <div class="thumb t-elora"><span class="tag">Shop preview</span><div class="big">Élora</div><div class="sub">Women’s essentials · order on WhatsApp, secure online checkout</div></div>
+      <div class="thumb t-elora"><span class="tag">Demo · shop preview</span><div class="big">Élora</div><div class="sub">Women’s essentials · order on WhatsApp, secure online checkout</div></div>
       <div class="project-body"><h3>Élora online shop</h3><p>A soft, premium storefront with real product photos, category sections, and a WhatsApp order form with secure online checkout.</p>
       <div class="chips"><span class="chip">E-commerce</span><span class="chip">WhatsApp orders</span><span class="chip">secure online checkout</span></div>
       <div class="project-foot"><span class="no-link">Ask us on WhatsApp for the shop link</span></div></div>
     </article>
     <article class="project reveal" data-cat="ecommerce">
-      <div class="thumb t-ever"><span class="tag">Preview</span><div class="big">Everpine</div><div class="sub">Holiday Co. · a US Christmas store concept</div></div>
+      <div class="thumb t-ever"><span class="tag">Demo preview</span><div class="big">Everpine</div><div class="sub">Holiday Co. · a US Christmas store concept</div></div>
       <div class="project-body"><h3>Everpine Holiday Co.</h3><p>A festive e-commerce preview for the US market — product catalog, cart, and order summary, designed end to end by Velora.</p>
       <div class="chips"><span class="chip">E-commerce</span><span class="chip">US market</span><span class="chip">Catalog</span></div>
       <div class="project-foot"><a class="view" href="https://everpine-holiday-co.netlify.app" target="_blank" rel="noopener">Open preview ↗</a></div></div>
@@ -323,10 +323,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 
 <section id="pricing"><div class="wrap">
   <div class="sec-head reveal"><p class="kicker">Pricing</p><h2>Clear starting points</h2><p>Every project is quoted after a short chat, so you know the full price before we start. These are honest starting points:</p></div>
-  <div class="toggle" role="group" aria-label="Currency">
-    
-    
-  </div>
+
   <div class="plans">
     <article class="plan reveal"><h3>Starter website</h3><div class="price"><span  >$800</span> <small>from</small></div><p>For cafés, salons &amp; small businesses that need a beautiful online home.</p><ul><li>Up to 5 sections / pages</li><li>Menu, services &amp; prices</li><li>WhatsApp &amp; call buttons</li><li>Location &amp; directions</li><li>Live link + QR secure online checkoute</li></ul><a class="btn btn-ghost" href="https://wa.me/12029307671?text=Hi%20Velora%2C%20I%27m%20interested%20in%20the%20Starter%20website." target="_blank" rel="noopener">Ask about Starter</a></article>
     <article class="plan featured reveal"><h3>Store / 3D website</h3><div class="price"><span  >$899</span> <small>from</small></div><p>For shops that sell online, or brands that want the full 3D wow effect.</p><ul><li>Everything in Starter</li><li>Product catalog &amp; categories</li><li>Cart &amp; WhatsApp / secure online checkout orders</li><li>3D hero &amp; animation</li><li>Launch support</li></ul><a class="btn btn-primary" href="https://wa.me/12029307671?text=Hi%20Velora%2C%20I%27m%20interested%20in%20a%20store%20%2F%203D%20website." target="_blank" rel="noopener">Ask about Store / 3D</a></article>
@@ -388,7 +385,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 })();
 // currency toggle
 (function(){
-  var pkr=document.getElementById('curPkr'),usd=document.getElementById('curUsd');
+  var pkr=document.getElementById('curPkr'),usd=document.getElementById('curUsd');if(!pkr||!usd)return;
   function set(cur){
     document.querySelectorAll('[data-pkr]').forEach(function(el){el.textContent=el.getAttribute(cur==='pkr'?'data-pkr':'data-usd');});
     pkr.setAttribute('aria-pressed',cur==='pkr');usd.setAttribute('aria-pressed',cur==='usd');
