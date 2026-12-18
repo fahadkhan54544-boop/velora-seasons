@@ -230,5 +230,58 @@ form.addEventListener("submit",function(e){e.preventDefault();var v=input.value.
 msgs.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a"):null;if(a&&a.getAttribute("href").charAt(0)==="#")shut();});
 })();
 </script>
+<!-- View screens preview modal -->
+<style>
+.vs-actions{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:auto;padding-top:10px}
+.work .vs-actions a,.work .vs-actions button{margin-top:0;font:inherit;font-size:.76rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--brown);background:none;border:0;border-bottom:1px solid var(--caramel);padding:6px 0;cursor:pointer;text-decoration:none}
+.work .vs-actions button:hover,.work .vs-actions a:hover{color:var(--caramel-d)}
+.vs-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px}
+.vs-modal[hidden]{display:none}
+.vs-backdrop{position:absolute;inset:0;background:rgba(24,15,8,.86);backdrop-filter:blur(6px)}
+.vs-box{position:relative;display:flex;flex-direction:column;width:min(1180px,100%);height:min(92dvh,960px);background:#fff8ee;border:1px solid #cfa878;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55)}
+.vs-head{display:flex;align-items:center;gap:16px;padding:14px 18px;background:#2b1a0e;color:#fff8ee}
+.vs-head-text{min-width:0;flex:1}
+.vs-head strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-head span{display:block;font-size:.78rem;color:#e8cfa9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-original{flex:0 0 auto;color:#fff8ee;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid #a97a4f;border-radius:999px;padding:10px 16px}
+.vs-original:hover{background:#b97a45}
+.vs-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(247,234,214,.5);background:transparent;color:#fff8ee;font-size:1.6rem;line-height:1;cursor:pointer}
+.vs-close:hover{background:#b97a45}
+.vs-frame-wrap{position:relative;flex:1;min-height:0;background:#fff}
+.vs-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.vs-loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#7a5c44;background:#fff8ee;font-size:.95rem}
+.vs-caption{margin:0;padding:12px 18px;background:#fff8ee;color:#7a5c44;font-size:.88rem;text-align:center}
+body.vs-lock{overflow:hidden}
+@media(max-width:640px){.vs-modal{padding:0}.vs-box{width:100vw;height:100dvh;border-radius:0;border:0}.vs-head{gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}.vs-head strong{font-size:1.05rem}.vs-original{padding:9px 12px;font-size:.68rem}.vs-caption{display:none}}
+@media(prefers-reduced-motion:reduce){.vs-backdrop{backdrop-filter:none}}
+</style>
+<div class="vs-modal" id="vsModal" hidden role="dialog" aria-modal="true" aria-labelledby="vsTitle">
+<div class="vs-backdrop" data-vs-close></div>
+<div class="vs-box">
+<div class="vs-head"><div class="vs-head-text"><strong id="vsTitle">Live demo preview</strong><span id="vsUrl"></span></div><a class="vs-original" id="vsOriginal" href="#" target="_blank" rel="noopener">See original site ↗</a><button class="vs-close" id="vsClose" type="button" aria-label="Close preview">×</button></div>
+<div class="vs-frame-wrap"><p class="vs-loading" id="vsLoading">Loading live preview…</p><iframe id="vsFrame" title="Live demo preview" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+<p class="vs-caption">Live demo preview — scroll inside the frame to explore, or open the original site full page.</p>
+</div></div>
+<script>
+(function(){
+var modal=document.getElementById("vsModal"),frame=document.getElementById("vsFrame"),title=document.getElementById("vsTitle"),urlText=document.getElementById("vsUrl"),original=document.getElementById("vsOriginal"),closeBtn=document.getElementById("vsClose"),loading=document.getElementById("vsLoading"),lastFocus=null;
+function openPreview(name,url,btn){lastFocus=btn;title.textContent=name;urlText.textContent=url.replace("https://","");original.href=url;loading.style.display="grid";frame.title=name+" — live demo preview";frame.src=url;modal.hidden=false;document.body.classList.add("vs-lock");closeBtn.focus();}
+function closePreview(){modal.hidden=true;frame.removeAttribute("src");document.body.classList.remove("vs-lock");if(lastFocus)lastFocus.focus();}
+frame.addEventListener("load",function(){if(!modal.hidden)loading.style.display="none";});
+closeBtn.addEventListener("click",closePreview);
+modal.querySelector("[data-vs-close]").addEventListener("click",closePreview);
+document.addEventListener("keydown",function(e){if(modal.hidden)return;if(e.key==="Escape")closePreview();if(e.key==="Tab"){var f=[closeBtn,original,frame];var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+document.querySelectorAll("#workGrid .work").forEach(function(card){
+var link=card.querySelector("a[href]");if(!link)return;
+var url=link.href;var h=card.querySelector("h3");var name=h?h.textContent.trim():"Live demo";
+var actions=document.createElement("div");actions.className="vs-actions";
+var btn=document.createElement("button");btn.type="button";btn.textContent="View screens ⤢";btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-label","View screens — preview "+name);
+btn.addEventListener("click",function(){openPreview(name,url,btn);});
+var orig=document.createElement("a");orig.href=url;orig.target="_blank";orig.rel="noopener";orig.textContent="See original site ↗";
+actions.appendChild(btn);actions.appendChild(orig);
+link.parentNode.replaceChild(actions,link);
+});
+})();
+</script>
 </body>
 </html>
